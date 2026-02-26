@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amorella Surprises | Luxury Custom Gifts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #fdfbfb, #f8f3f7);
+    color: #333;
+}
+
+header {
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #b76e79;
+}
+
+nav a {
+    text-decoration: none;
+    margin-left: 25px;
+    color: #444;
+    font-weight: 500;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #b76e79;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+.btn {
+    background: #b76e79;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    margin-top: 25px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    background: #fff;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+@media(max-width:768px){
+.cards{
+    flex-direction: column;
+    align-items: center;
+}
+.hero h1{
+    font-size: 32px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Amorella Surprises</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#ai">AI Gift Finder</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Luxury Custom Gifts Crafted With Love</h1>
+<p>Elegant gift boxes • Romantic bouquets • Personalized surprises</p>
+<button class="btn">Order Now</button>
+</section>
+
+<section class="section" id="services">
+<h2>Our Signature Collections</h2>
+<div class="cards">
+<div class="card">
+<h3>Custom Gift Boxes</h3>
+<p>Premium curated boxes for him & her with personalized touches.</p>
+</div>
+
+<div class="card">
+<h3>Luxury Bouquets</h3>
+<p>Handcrafted aesthetic bouquet arrangements for every occasion.</p>
+</div>
+
+<div class="card">
+<h3>Surprise Hampers</h3>
+<p>Birthday, Anniversary & Proposal themed exclusive hampers.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="ai">
+<h2>AI Gift Suggestion Assistant 🤖</h2>
+<p>Tell us about your person and get instant gift ideas.</p>
+
+<input type="text" id="occasion" placeholder="Occasion (Birthday, Anniversary...)">
+<input type="text" id="budget" placeholder="Your Budget (e.g. $50)">
+<textarea id="personality" placeholder="Describe the person..."></textarea>
+<br>
+<button class="btn" onclick="generateGift()">Get AI Suggestions</button>
+
+<p id="result" style="margin-top:20px;font-weight:500;"></p>
+</section>
+
+<section class="section" id="contact">
+<h2>Book Your Surprise</h2>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Your Custom Order Details"></textarea>
+<br>
+<button class="btn">Submit Inquiry</button>
+</section>
+
+<footer>
+© 2026 Amorella Surprises | Designed with Love ✨
+</footer>
+
+<script>
+function generateGift(){
+let occasion = document.getElementById("occasion").value;
+let budget = document.getElementById("budget").value;
+let personality = document.getElementById("personality").value;
+
+let suggestion = "For a " + occasion + 
+", within " + budget + 
+", for someone who is " + personality + 
+", we suggest a luxury personalized gift box with handwritten notes and aesthetic bouquet.";
+
+document.getElementById("result").innerText = suggestion;
+}
+</script>
+
+</body>
+</html>
